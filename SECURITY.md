@@ -1,68 +1,36 @@
 # Security Policy
 
-Brainwallet is a self-custodial Litecoin wallet. A vulnerability here can put
-users' funds or seed phrases at direct risk, so we treat security reports
-with priority and ask that they be disclosed to us privately first.
+WW3 Wallet is a self-custodial Android SPV wallet for Waya Wolf Coin V3 (`WWC3`). A security vulnerability can put users' funds or recovery phrases at direct risk, so please report security issues privately before any public disclosure.
 
 ## Reporting a Vulnerability
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
-Public issues are indexed and searchable, and a wallet vulnerability
-disclosed that way can be exploited before we're able to ship a fix.
 
-To report a vulnerability, contact us at [brainwallet.co/support](https://www.brainwallet.co/support)
-and clearly mark your message as a **security report**.
+To report a vulnerability privately, please use GitHub Security Advisories on this repository:
+`https://github.com/aetherischain/ww3-android-wallet/security/advisories/new`
 
 When reporting, please include:
 - A description of the vulnerability and its potential impact
-- Steps to reproduce, or a proof of concept if you have one
-- The affected version (or commit hash) and platform (Android/iOS)
-- Any suggested severity or CVSS score, if you have one
-
-**What to expect:**
-- We aim to acknowledge new reports within a few business days.
-- We'll work with you to confirm the issue, keep you updated as we
-  investigate and remediate it, and let you know once a fix has shipped.
-- With your permission, we're happy to credit you for the report once it's
-  resolved.
+- Steps to reproduce or a minimal proof of concept
+- The affected version or commit hash and Android device / OS details
+- Any suggested severity or remediation notes
 
 ## Scope
 
 **In scope:**
-- The Brainwallet Android app in this repository — key management,
-  transaction signing and broadcast, wallet backup/recovery (seed phrase),
-  PIN/biometric authentication, and secure local storage
-  (`app/src/main/jni/core`, `app/src/main/secp/secp256k1`)
-- Companion modules pulled in as git submodules: `bw-gdlib`,
-  `android-private-general-purpose`, `android-build-logic`
+- Key management, seed phrase generation/recovery, and Android Keystore usage
+- Transaction construction, signing, and P2P broadcasting (`app/src/main/jni/core`, `app/src/main/jni/transition`)
+- PIN and biometric authentication flows (`BiometricPrompt`)
+- Native SPV block/header verification (`BRPeerManager`, `BRMerkleBlock`, `BRWallet`)
 
 **Out of scope:**
-- Vulnerabilities in third-party dependencies with their own upstream
-  disclosure process — please report to the upstream project (we'd
-  appreciate a copy of the report too, but it isn't required)
-- Social engineering, phishing, or attacks requiring physical access to an
-  unlocked device
-- Issues that only reproduce on a rooted/jailbroken device or a device
-  already compromised by other malware
-- Denial-of-service against our backend/infrastructure rather than the app
-  itself
-- Missing security best-practices with no demonstrated, concrete impact
+- Vulnerabilities in third-party dependencies covered by their own upstream disclosure processes
+- Attacks requiring physical access to an unlocked or rooted/compromised device
+- Availability issues affecting external community nodes or the block explorer endpoint
 
 ## Supported Versions
 
-Brainwallet ships continuously through the Play Store, and we only support
-the most recently published release — please make sure you can reproduce an
-issue on the latest version before reporting it.
-
-| Version        | Supported |
-| -------------- | :-------: |
-| Latest release | ✅        |
-| Older releases | ❌        |
-
-## Safe Harbor
-
-We consider security research conducted in good faith and in line with this
-policy to be authorized. We will not pursue legal action against researchers
-who make a genuine effort to avoid privacy violations, data destruction, and
-service disruption, and who report vulnerabilities to us privately as
-described above before any public disclosure.
+| Version | Supported |
+| ------- | :-------: |
+| `WW3-Wallet-beta1` (latest `main`) | Yes |
+| Older builds | No |
