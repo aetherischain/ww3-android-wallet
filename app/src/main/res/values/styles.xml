@@ -1,0 +1,46 @@
+<resources>
+
+    <style name="Theme.Brainwallet" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/grape</item>
+        <item name="colorPrimaryVariant">@color/midnight</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- todo -->
+        <item name="colorSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/surface</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!--    &lt;!&ndash; set the rounded drawable as background to your bottom sheet &ndash;&gt;-->
+
+    <style name="LoginButStyle">
+        <item name="android:layout_marginTop">30dp</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textColor">@color/content</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/ibm_plex_sans_medium</item>
+    </style>
+
+    <style name="BRTextStyle">
+        <item name="android:fontFamily">@font/ibm_plex_sans_medium</item>
+        <item name="android:lineSpacingExtra">0dp</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+
+    <style name="BRBoldTextStyle" parent="BRTextStyle">
+        <item name="android:fontFamily">@font/ibm_plex_sans_bold</item>
+    </style>
+
+    <style name="BREditStyle">
+        <item name="android:fontFamily">@font/ibm_plex_sans_medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="BRButtonStyle">
+        <item name="android:fontFamily">@font/ibm_plex_sans_medium</item>
+    </style>
+
+</resources>

@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <!-- Close modal button accessibility label -->
+    <string name="AccessibilityLabels.close">閉じる</string>
+    <!-- Error alert title -->
+    <string name="Alert.error">エラー</string>
+    <!-- KeyStore error, keys are invalidated -->
+    <string name="Alert.keystore.invalidated.android">お使いのAndroidロック画面が無効にされたため、暗号化されたブレッドのデータはつい最近無効になりました。</string>
+    <!-- Keystore error title -->
+    <string name="Alert.keystore.title.android">Android KeyStoreエラー</string>
+    <!-- Alert Header label (the PIN was set) -->
+    <string name="Alerts.pinSet">PINコードのセット</string>
+    <!-- Send failure alert header label (the send failed to happen) -->
+    <string name="Alerts.sendFailure">送金に失敗しました</string>
+    <!-- Fingerprint was recognized by the scanner -->
+    <string name="Alerts.touchIdSucceeded.android">指紋が認識されました</string>
+    <!-- Cancel button label -->
+    <string name="Button.cancel">キャンセル</string>
+    <!-- No button -->
+    <string name="Button.no">いいえ</string>
+    <!-- OK button label -->
+    <string name="Button.ok">OK</string>
+    <!-- send button -->
+    <string name="send_title">送金する</string>
+    <!-- Yes button -->
+    <string name="Button.yes">はい</string>
+    <!-- Amount to Send: ($1.00) -->
+    <string name="Confirmation.amountLabel">送金する数量：</string>
+    <!-- To: (address) -->
+    <string name="Confirmation.to">宛て先</string>
+    <!-- Total Cost: ($5.00) -->
+    <string name="Confirmation.totalLabel">費用合計：</string>
+    <!-- Messaging unavailable alert title -->
+    <string name="ErrorMessages.loopingLockScreen.android">お使いの Android のバージョンにバグがあるため、Brainwallet を認証できません。 【詳しくはこちらをタップしてください。】</string>
+    <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
+    <string name="ErrorMessages.touchIdFailed.android">指紋が認識されませんでした。もう一度やり直してください。</string>
+    <!-- Checking private key balance progress view text -->
+    <string name="Import.checking">秘密鍵の残高確認中...</string>
+    <!-- Sweep private key confirmation message -->
+    <string name="Import.confirm">この秘密鍵からウォレットに%1$sを送信しますか? ライトコインネットワークは手数料%2$sを頂戴します。</string>
+    <!-- empty private key error message -->
+    <string name="Import.Error.empty">この秘密鍵は空白です。</string>
+    <!-- Not a valid private key error message -->
+    <string name="Import.Error.notValid">有効な秘密鍵ではありません</string>
+    <!-- Import signing error message -->
+    <string name="Import.Error.signing">トランザクションへのサイン中にエラーが発生しました</string>
+    <!-- Enter password alert view title -->
+    <string name="Import.password">この秘密鍵はパスワードで保護されています。</string>
+    <!-- Ignore jailbreak warning button -->
+    <string name="JailbreakWarnings.ignore">無視する</string>
+    <!-- Jailbreak warning title -->
+    <string name="JailbreakWarnings.title">警告</string>
+    <!-- button label -->
+    <string name="MenuViewController.createButton">新規ウォレットを作成</string>
+    <!-- Node is not connected label -->
+    <string name="NodeSelector.notConnected">未接続</string>
+    <!-- Bad Payment request alert title -->
+    <string name="PaymentProtocol.Errors.badPaymentRequest">不正な支払い要求</string>
+    <!-- Error opening payment protocol file message -->
+    <string name="PaymentProtocol.Errors.corruptedDocument">ドキュメントがサポートされていないか、またはドキュメントが破損しています</string>
+    <!-- Request expired payment protocol error message -->
+    <string name="PaymentProtocol.Errors.requestExpired">期限切れのリクエスト</string>
+    <!-- Amount too small error message -->
+    <string name="PaymentProtocol.Errors.smallPayment">%1$s未満のライトコインの支払いは行えません。</string>
+    <!-- Output too small error message. -->
+    <string name="PaymentProtocol.Errors.smallTransaction">ライトコインのトランザクションの出力は%1$s以上である必要があります。</string>
+    <!-- Untrusted certificate payment protocol error message -->
+    <string name="PaymentProtocol.Errors.untrustedCertificate">信頼できない証明書</string>
+    <!-- Transaction rejected prompt body -->
+    <string name="Prompts.RecommendRescan.body">あなたのウォレットは同期されていない可能性があります。ブロックチェーンを再スキャンすることで修復できる可能性があります。</string>
+    <!-- Transaction rejected prompt title -->
+    <string name="Prompts.RecommendRescan.title">トランザクションが拒否されました</string>
+    <!-- Upgrade PIN prompt body. -->
+    <string name="Prompts.UpgradePin.body">ブレッドは6桁のPINコード使用にアップグレードされました。こちらをタップして更新してください。</string>
+    <!-- Upgrade PIN prompt title. -->
+    <string name="Prompts.UpgradePin.title">PINコードを更新する</string>
+    <!-- Address copied message. -->
+    <string name="Receive.copied">クリップボードにコピーされました。</string>
+    <!-- Share via email button label -->
+    <string name="Receive.emailButton">メール</string>
+    <!-- Share button label -->
+    <string name="Receive.share">シェアする</string>
+    <!-- Receive modal title -->
+    <string name="Receive.title">受け取る</string>
+    <!-- Invalid paper key message -->
+    <string name="RecoverWallet.invalid">あなたが入力した紙の鍵は無効です。各フレーズを再確認の上、もう一度お試しください。</string>
+    <!-- Next button label -->
+    <string name="RecoverWallet.next">次へ</string>
+    <!-- Alert action button label -->
+    <string name="ReScan.alertAction">同期</string>
+    <!-- Alert message title -->
+    <string name="ReScan.alertTitle">ブロックチェーンで同期しますか?</string>
+    <!-- Syncing explanation -->
+    <string name="ReScan.body2">ライトコインネットワークでトランザクションが完了したと表示されているが、Loaf上では完了と表示されない場合。</string>
+    <!-- Syncing explanation -->
+    <string name="ReScan.body3">送金しているが、拒否され続けている場合。</string>
+    <!-- Start Sync button label -->
+    <string name="ReScan.buttonTitle">同期を開始する</string>
+    <!-- Sync blockchain view footer -->
+    <string name="ReScan.footer">ブロックチェーンで同期中は送金することはできません。</string>
+    <!-- Subheader label -->
+    <string name="ReScan.subheader2">いつ同期しますか?</string>
+    <!-- Paper Key button title -->
+    <string name="SecurityCenter.paperKeyTitle">ペーパーキー</string>
+    <!-- Permission required to access camera -->
+    <string name="Send.cameraUnavailabeTitle.android">ブレッドはカメラへのアクセスを許可されていません</string>
+    <!-- Invalid address alert title -->
+    <string name="Send.invalidAddressTitle">無効なアドレスです</string>
+    <!-- Is rescanning error message -->
+    <string name="Send.isRescanning">フルリスキャンを行っている間は送金できません。</string>
+    <!-- Could not load remote request error message -->
+    <string name="Send.remoteRequestError">支払い要求がロードできませんでした</string>
+    <!-- Send screen title (as in "this is the screen for sending money") -->
+    <string name="Send.title">送金</string>
+    <!-- Sync blockchain label -->
+    <string name="Settings.sync">ブロックチェーン同期</string>
+    <!-- Paper key explanation text. -->
+    <string name="StartPaperPhrase.body">紙の鍵は、あなたが携帯電話を紛失したり、盗まれたり、壊れたり、アップグレードした場合に、ご自身のブレッドを復元できる唯一の方法です。\n\nフレーズの一覧を表示しますので、紙に書き留めて安全に保管してください。</string>
+    <!-- button label -->
+    <string name="StartPaperPhrase.buttonTitle">紙の鍵を書き留めてください</string>
+    <!-- Syncing view header text -->
+    <string name="SyncingView.header">同期中</string>
+    <!-- Availability status text -->
+    <string name="Transaction.available">利用可能</string>
+    <!-- Transaction complete label -->
+    <string name="Transaction.complete">完了</string>
+    <!-- eg. Ending balance: $50.00 -->
+    <string name="Transaction.ending">期末残高: %1$s</string>
+    <!-- Invalid transaction -->
+    <string name="Transaction.invalid">無効</string>
+    <!-- eg. Starting balance: $50.00 -->
+    <string name="Transaction.starting">期首残高: %1$s</string>
+    <!-- Memo section header -->
+    <string name="TransactionDetails.commentsHeader">メモ</string>
+    <!-- Empty transaction list message. -->
+    <string name="TransactionDetails.emptyMessage">あなたの取引はこちらに表示されます。</string>
+    <!-- "Received [$5] at [which of my addresses]" => This is the "at [which of my addresses]" part. -->
+    <string name="TransactionDetails.from">%1$sで</string>
+    <!-- "Received [$5] at [which of my addresses]" => This is the "Received [$5]" part. -->
+    <string name="TransactionDetails.received">%1$sを受け取りました</string>
+    <!-- "Sent [$5] to [address]" => This is the "Sent [$5]" part. -->
+    <string name="TransactionDetails.sent">%1$sを送金しました</string>
+    <!-- Status section header -->
+    <string name="TransactionDetails.statusHeader">ステータス</string>
+    <!-- Transaction Details Title -->
+    <string name="TransactionDetails.title">取引詳細</string>
+    <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
+    <string name="TransactionDetails.to">%1$sに</string>
+    <!-- Transaction ID header -->
+    <string name="TransactionDetails.txHashHeader">ライトコイン トランザクションID</string>
+    <!-- (this transaction was) Received at this address: -->
+    <string name="TransactionDirection.address">このアドレスで受け取りました</string>
+    <!-- (this transaction was) Sent to this address: -->
+    <string name="TransactionDirection.to">このアドレスに送金しました</string>
+    <!-- My Address button title -->
+    <string name="UnlockScreen.myAddress">マイアドレス</string>
+    <!-- Reset PIN with Paper Key button label. -->
+    <string name="UnlockScreen.resetPin">PINコードをリセット</string>
+    <!-- Instruction to touch the sensor for fingerprint authentication -->
+    <string name="UnlockScreen.touchIdInstructions.android">タッチセンサー</string>
+    <!-- Device authentication body -->
+    <string name="UnlockScreen.touchIdPrompt.android">続行するためAndroid機器のロックを解除 してください</string>
+    <!-- Device authentication title -->
+    <string name="ViewOnBlockchain">ブロックチェーンで見る</string>
+    <string name="UnlockScreen.touchIdTitle.android">認証が必要です</string>
+    <!-- PIN creation info. -->
+    <string name="UpdatePin.createInstruction">あなたのPINコードはご自身のブレッドのロックを解除したり、送金する時に利用します。</string>
+    <!-- Enter current PIN instruction -->
+    <string name="UpdatePin.enterCurrent">現在のPINコードを入力してください。</string>
+    <!-- Copy wallet addresses alert button label -->
+    <string name="URLHandling.copy">コピー</string>
+    <!-- Wipe wallet alert message -->
+    <string name="WipeWallet.alertMessage">本当にこのウォレットを削除しますか？</string>
+    <!-- Wipe wallet alert title -->
+    <string name="WipeWallet.alertTitle">ウォレットを消去しますか？</string>
+    <!-- Wipe wallet button title -->
+    <string name="WipeWallet.wipe">消去</string>
+    <!-- button label -->
+    <string name="ManageWallet.balance">残高</string>
+    <string name="show_seed_label">見せる</string>
+    <string name="settings_show_seed">私のシードフレーズを表示</string>
+    <string name="sync_preferences">同期設定: %1$s 誤検知</string>
+    <string name="radio_low_privacy">低プライバシー (~19 分)</string>
+    <string name="radio_semi_private">セミプライベート（～42分）</string>
+    <string name="radio_anonymous">匿名 (~77 分)</string>
+    <string name="ConfirmationAllFees.Label">料金:</string>
+    <string name="ok">わかりました</string>
+    <string name="back">戻る</string>
+    <string name="your_seed_words">あなたのシードワード</string>
+    <string name="your_seed_words_desc">「あなただけに。\n を送信できるのは です。」</string>
+    <string name="blockchain_litecoin">ブロックチェーン: ライトコイン</string>
+    <string name="i_saved_it_on_paper">紙や金属に保存した</string>
+    <string name="you_saved_it_right">保存したんですよね？</string>
+    <string name="you_saved_it_right_desc">証明してください!\n正しい順序で単語をドラッグしてください。</string>
+    <string name="game_and_sync">ゲームと同期</string>
+    <string name="ready_setup">시작할 준비가 되셨나요?</string>
+    <string name="ready_setup_details_1">これはあなただけのためのものです。</string>
+    <string name="ready_setup_details_2">アプリのパスコードを設定し、パスワード マネージャーを開くか、ペンを用意してパスコードと新しいシード フレーズを記録します。</string>
+    <string name="ready_setup_details_3">私たちはそれを知りませんし、コピーも持っていません!</string>
+    <string name="setup_app_passcode">アプリのパスコードを設定する</string>
+    <string name="setup_app_details_1">パスコードを選択してブレインウォレットのロックを解除します</string>
+    <string name="setup_app_details_2">携帯電話のロックコードではありません。</string>
+    <string name="setup_app_details_3">違うものにしましょう。涼しくしてください。</string>
+    <string name="you_saved_your_keys">キーを保存しました。</string>
+    <string name="you_saved_your_keys_desc">次のレベルを粉砕します。</string>
+    <string name="restore_your_power">力を回復してください</string>
+    <string name="restore_your_power_desc">スタート地点から戻れる</string>
+    <string name="restore_my_brainwallet">ブレインウォレットを復元する</string>
+    <string name="clear">クリア</string>
+    <string name="dont_guess_desc">推測しないでください。\n\n\n5,444,517,950,000,000,000,000,000,000,000,000,000,000,000,000,000 回の試行が必要になります</string>
+    <string name="confirm">確認する</string>
+    <string name="confirm_desc">忘れてませんでしたよね？もう一度入力してください。または、戻って最初からやり直します。</string>
+    <string name="restore">シードフレーズで復元</string>
+    <string name="incorrect_passcode">パスコードが間違っています。もう一度お試しください。</string>
+    <string name="down_left_arrow">左下矢印</string>
+    <string name="toggle_dark_mode">ダークモードの切り替え</string>
+    <string name="tap_drag_a_word">単語をタップしてドラッグして配置してください</string>
+    <string name="top_up_title">補充しますか?</string>
+    <string name="top_up_detail_1">5分でライトコインをゲット</string>
+    <string name="top_up_button_1">ライトコインをゲットしよう！</string>
+    <string name="top_up_button_2">たぶん後で。</string>
+    <string name="settings_title_security">安全</string>
+    <string name="settings_title_language">言語</string>
+    <string name="settings_title_currency">通貨</string>
+    <string name="settings_title_games">ゲーム</string>
+    <string name="settings_title_support">サポート</string>
+    <string name="settings_title_social_media">ソーシャルメディア</string>
+    <string name="settings_title_lock">ロック</string>
+    <string name="settings_title_unlock">ロックを解除する</string>
+    <string name="settings_title_theme">テーマ</string>
+    <string name="settings_title_app_version">アプリのバージョン:</string>
+    <string name="settings_blockchain_litecoin_button">同期</string>
+    <string name="settings_blockchain_litecoin_description">同期時間: &gt;20分</string>
+    <string name="game_title">ゲーム %1$d:</string>
+    <string name="security_seed_phrase_title">シードフレーズ</string>
+    <string name="security_share_data_title">分析データを共有</string>
+    <string name="security_PIN_button">PIN を更新</string>
+    <string name="security_phrase_button">表示</string>
+    <string name="network_fee_options_desc">ネットワーク料金 (kb あたり): 値が高いほど、トランザクションが早く完了することを意味します</string>
+    <string name="network_fee_options_top">トップ</string>
+    <string name="network_fee_options_medium">中くらい</string>
+    <string name="network_fee_options_low">低い</string>
+    <string name="settings_title_sync_metadata">メタデータを同期する:</string>
+    <string name="buy_ltc">LTCを購入する</string>
+    <string name="powered_by_moonpay">ムーンペイ提供</string>
+    <string name="loading">読み込み中...</string>
+    <string name="buy_litecoin_fiat_amount_validation_min">金額が下限値 (%1$f) を下回っています</string>
+    <string name="buy_litecoin_fiat_amount_validation_max">量が上限を超えています (%1$f)</string>
+    <string name="buy_litecoin_title">ライトコインを購入する</string>
+    <string name="buy_litecoin_desc">LTCアドレスに入金してください:</string>
+    <string name="buy_litecoin_button_moonpay">Moonpay で購入する</string>
+    <string name="new_address">新しい住所</string>
+    <string name="bottom_nav_item_buy_receive_title">買う/受け取る</string>
+    <string name="custom">カスタム</string>
+    <string name="reset_start_over">リセット / やり直す</string>
+    <string name="cta_export_transaction">取引データをエクスポート</string>
+    <string name="game_hub_title">ゲームハブ</string>
+    <string name="game_hub_tagline">あなたは1位になるほど実力がありますか？</string>
+    <string name="send_tab_description">送信アクションを表す紙飛行機のアイコン</string>
+    <string name="buy_receive_tab_description">Litecoinの購入と受け取りを表す2つの矢印</string>
+    <string name="game_hub_tab_description">ゲームコントローラー</string>
+    <string name="history_tab_description">反時計回りに回転する円形の矢印</string>
+    <string name="history_title">履歴</string>
+    <string name="my_balance">残高</string>
+    <string name="no_internet_dialog_title">インターネットなしで同期できません！</string>
+    <string name="no_internet_dialog_subtitle">同期を完了するには再接続してください。</string>
+    <string name="current_transaction_count">ウォレットのTX数：</string>
+    <string name="home_tab_description">シンプルな家のイラスト</string>
+    <string name="home_icon_label">ホーム</string>
+    <string name="memo_label">"メモ： "</string>
+    <string name="block_height_label">"ブロック： "</string>
+    <string name="date_label">"日付： "</string>
+    <string name="amount_label">"金額： "</string>
+    <string name="fees_label">"手数料： "</string>
+    <string name="no_transaction_detail_row">まだありません。今すぐチャージ！</string>
+    <string name="no_transaction_title_row">取引履歴</string>
+    <string name="recipient_label">受取人:</string>
+    <string name="send_litecoin_label">Litecoinを送信</string>
+    <string name="confirm_send_label">送信内容を確認:</string>
+    <string name="edit_send_details">編集</string>
+    <string name="network_fees_label">ネットワーク手数料</string>
+    <string name="service_fees_label">サービス手数料</string>
+    <string name="amount_in_fiat_label">法定通貨での金額</string>
+    <string name="balance_label">残高:</string>
+    <string name="exchange_rate_label">為替レート:</string>
+    <string name="send_error_message">有効なLTCアドレスと金額を入力して続行してください</string>
+    <string name="enter_pin">PINを入力</string>
+    <string name="tutorials_label">チュートリアル</string>
+    <string name="rice_partner_03_tagline">パートナーでわずか5分でチャージできます</string>
+    <string name="unagi_social_01_tagline">クリックしてフォローしてください！</string>
+    <string name="export_transaction_button_title">すべてのトランザクションをエクスポート</string>
+    <string name="copy_tx_details">トランザクションの詳細をコピー</string>
+    <string name="all_label">すべて</string>
+    <string name="received_label">受け取り</string>
+    <string name="sent_label">送信</string>
+    <string name="ltc_price_label">LTC 価格</string>
+    <string name="send_tutorial_title">Litecoinの送信方法</string>
+    <string name="brainwallet_walkthrough_title">Brainwallet チュートリアル</string>
+    <string name="brainwallet_walkthrough_description">送受信からキー管理まで、Brainwalletのすべての機能をお試しください。</string>
+    <string name="send_tutorial_description">簡単なステップに従って、LTCを他のウォレットに送信します。数秒で到着します！</string>
+    <string name="walkthrough_title_1">1. 残高を確認</string>
+    <string name="walkthrough_description_1">残高がゼロまたは同期中の場合は送信できません。必要に応じてMoonPayで5分でチャージしてください。</string>
+    <string name="tap_moonpay_callout_title">ここをタップしてチャージ！</string>
+    <string name="walkthrough_title_2">2. 設定とダークモード</string>
+    <string name="walkthrough_description_2">右上の設定をタップして調整します。左上の☀をタップしてダークモードの設定を行います。</string>
+    <string name="walkthrough_title_3">トランザクションを確認</string>
+    <string name="walkthrough_description_3">トランザクションがここに表示されます。上下にスワイプして確認できます。フィルターをタップして、すべて、受信、送信を切り替えます。</string>
+    <string name="walkthrough_title_3a">詳細を確認！</string>
+    <string name="walkthrough_description_3a">履歴をタップして詳細を表示し、ビューを展開します。上下にスワイプしてすべての情報をスクロールできます。</string>
+    <string name="walkthrough_title_4">LTC価格をチェック</string>
+    <string name="walkthrough_description_4">Brainwalletは定期的にLitecoin（LTC）の価格を更新します。スワイプして現地通貨を選択してレートを確認できます。フラグを参考にしてください！</string>
+    <string name="send_tutorial_title_1a">2. 送信タブをタップ</string>
+    <string name="send_tutorial_description_1a">残高がゼロ以上ですか？通貨またはLTCに切り替えて、送信額を計算します。設定でネットワーク手数料を調整できます</string>
+    <string name="send_tutorial_title_3a">3. 金額を設定</string>
+    <string name="send_tutorial_description_3a">LTCをお持ちですか？現地通貨で計算して送信可能な金額を確認できます。または、LTCで計算してください。設定で希望のネットワーク手数料を調整できます</string>
+    <string name="send_tutorial_title_3b">送信前に確認！</string>
+    <string name="send_tutorial_description_3b">宛先アドレスをスキャンまたは貼り付けます。よく確認してください！現地通貨で計算して送信可能な金額を確認します。メモを追加して便利に管理できます。続けるをタップします。</string>
+    <string name="Send.cameraUnavailabeMessage.android">設定からカメラへのアクセスを許可してください</string>
+    <string name="shop_tagline">LTCでギフトカードを購入！</string>
+    <string name="security_brainwallet_phrase_title">Brainwalletフレーズ</string>
+    <string name="pick_emojis_title">絵文字を3つ選択</string>
+    <string name="pick_emojis_button_title">3つのユニークな絵文字を選択</string>
+    <string name="pick_emojis_description">ボックスをタップします。単語を表示または非表示にして、絵文字を選択します。絵文字をタップします。各絵文字は異なるものである必要があります。</string>
+    <string name="how_to_choose_emojis_title">3つの絵文字をゲーム用に選択</string>
+    <string name="how_to_choose_emojis_description">ここで本物のBrainwalletを構築します。ゲームを通じてシードフレーズを暗記します。</string>
+    <string name="how_to_choose_emojis_bullet_one_title">最初の3つの絵文字を選択</string>
+    <string name="how_to_choose_emojis_bullet_one_description">シードフレーズには12個の単語があります。最初の3つの単語を使用して選択します。</string>
+    <string name="how_to_choose_emojis_bullet_two_title">意味のある絵文字</string>
+    <string name="how_to_choose_emojis_bullet_two_description">レモンのような単語とのマッチを使用します。または黄色。またはそうではない。あなた次第です！</string>
+    <string name="how_to_choose_emojis_bullet_three_title">メモリへのシード</string>
+    <string name="how_to_choose_emojis_bullet_three_description">絵文字を見ると、シードワードを思い出します。絵文字を暗記します...ポイントを獲得します！</string>
+    <string name="lets_play_label">絵文字を設定しました。遊びましょう！</string>
+    <string name="your_emojis_title">あなたのBrainwallet絵文字</string>
+    <string name="your_emojis_description">ゲーム用に選択したこれらの絵文字は、シードフレーズを覚えるのに役立ちます</string>
+    <string name="your_emojis_reset">絵文字をクリア</string>
+    <string name="Send.unlockDeepLink">ロックを解除...この宛先で送金画面が開きます。</string>
+    <string name="trusted_ltc_node">信頼できるLTCノード:</string>
+    <string name="set_node_ip_address">IPアドレスを設定</string>
+    <string name="trusted_node_entry_title">信頼できるLitecoinノード / SPVピアを設定</string>
+    <string name="trusted_node_entry_description">BrainwalletがSyncする際に使用するLitecoinノードのIPv4アドレスとポート番号を入力してください。</string>
+    <string name="trusted_node_entry_ip_label">IPアドレス</string>
+    <string name="trusted_node_entry_port_label">ポート</string>
+    <string name="trusted_node_entry_error">有効なIPv4アドレスを入力してください。例: 192.168.1.10 または 192.168.1.10:9333</string>
+    <string name="trusted_node_entry_save">信頼できるノードを保存</string>
+    <string name="peer_sync_mode">ピアSyncモード</string>
+    <string name="peer_sync_description">Litecoinメインネットのspvピア、または信頼できるピアから選択してブロックチェーンとSyncします</string>
+    <string name="peer_toggle_label">モードを切り替え</string>
+    <string name="mainnet_peer_label">Litecoinメインネット</string>
+</resources>

@@ -1,0 +1,333 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <!-- Close modal button accessibility label -->
+    <string name="AccessibilityLabels.close">Cerrar</string>
+    <!-- Error alert title -->
+    <string name="Alert.error">Error</string>
+    <!-- KeyStore error, keys are invalidated -->
+    <string name="Alert.keystore.invalidated.android">Tus datos codificados en Loaf fueron anulados recientemente debido a que no estaba habilitada tu pantalla de bloqueo de Android.</string>
+    <!-- Keystore error title -->
+    <string name="Alert.keystore.title.android">Error de Android KeyStore</string>
+    <!-- Alert Header label (the PIN was set) -->
+    <string name="Alerts.pinSet">Conjunto de PIN</string>
+    <!-- Send failure alert header label (the send failed to happen) -->
+    <string name="Alerts.sendFailure">Error en el envío</string>
+    <!-- Fingerprint was recognized by the scanner -->
+    <string name="Alerts.touchIdSucceeded.android">Huella digital reconocida</string>
+    <!-- Cancel button label -->
+    <string name="Button.cancel">Cancelar</string>
+    <!-- No button -->
+    <string name="Button.no">No</string>
+    <!-- OK button label -->
+    <string name="Button.ok">Vale</string>
+    <!-- send button -->
+    <string name="send_title">Enviar</string>
+    <!-- Yes button -->
+    <string name="Button.yes">Sí</string>
+    <!-- Amount to Send: ($1.00) -->
+    <string name="Confirmation.amountLabel">Cantidad a enviar:</string>
+    <!-- To: (address) -->
+    <string name="Confirmation.to">Para</string>
+    <!-- Total Cost: ($5.00) -->
+    <string name="Confirmation.totalLabel">Costo total:</string>
+    <!-- Messaging unavailable alert title -->
+    <string name="ErrorMessages.loopingLockScreen.android">Brainwallet no se puede autenticar debido a un error en su versión de Android. [Toque aquí para obtener más información.]</string>
+    <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
+    <string name="ErrorMessages.touchIdFailed.android">No se reconoce la huella digital. Por favor, inténtalo de nuevo.</string>
+    <!-- Checking private key balance progress view text -->
+    <string name="Import.checking">Averiguando el saldo de la clave privada...</string>
+    <!-- Sweep private key confirmation message -->
+    <string name="Import.confirm">¿Quieres enviar %1$s desde esta clave privada a tu monedero? La red Litecoin recibirá una comisión de  %2$s.</string>
+    <!-- empty private key error message -->
+    <string name="Import.Error.empty">Esta clave privada está vacía.</string>
+    <!-- Not a valid private key error message -->
+    <string name="Import.Error.notValid">Clave privada no válida</string>
+    <!-- Import signing error message -->
+    <string name="Import.Error.signing">Error al firmar la transacción</string>
+    <!-- Enter password alert view title -->
+    <string name="Import.password">Esta clave privada está protegida con una contraseña.</string>
+    <!-- Ignore jailbreak warning button -->
+    <string name="JailbreakWarnings.ignore">Ignorar</string>
+    <!-- Jailbreak warning title -->
+    <string name="JailbreakWarnings.title">AVISO</string>
+    <!-- button label -->
+    <string name="MenuViewController.createButton">Crear nueva cartera</string>
+    <!-- Node is not connected label -->
+    <string name="NodeSelector.notConnected">No conectado</string>
+    <!-- Bad Payment request alert title -->
+    <string name="PaymentProtocol.Errors.badPaymentRequest">Solicitud de pago incorrecta</string>
+    <!-- Error opening payment protocol file message -->
+    <string name="PaymentProtocol.Errors.corruptedDocument">Documento dañado o no compatible</string>
+    <!-- Request expired payment protocol error message -->
+    <string name="PaymentProtocol.Errors.requestExpired">solicitud expirada</string>
+    <!-- Amount too small error message -->
+    <string name="PaymentProtocol.Errors.smallPayment">Los pagos en Litecoins no pueden ser inferiores a %1$s.</string>
+    <!-- Output too small error message. -->
+    <string name="PaymentProtocol.Errors.smallTransaction">La transacción de Litecoins no puede ser inferior a %1$s.</string>
+    <!-- Untrusted certificate payment protocol error message -->
+    <string name="PaymentProtocol.Errors.untrustedCertificate">el certificado no es de confianza</string>
+    <!-- Transaction rejected prompt body -->
+    <string name="Prompts.RecommendRescan.body">Tu cartera puede no estar sincronizada. Esto a menudo puede arreglarse volviendo a escanear la cadena de bloques.</string>
+    <!-- Transaction rejected prompt title -->
+    <string name="Prompts.RecommendRescan.title">Transacción rechazada</string>
+    <!-- Upgrade PIN prompt body. -->
+    <string name="Prompts.UpgradePin.body">Loaf se ha actualizado y ahora utiliza un PIN de 6 dígitos. Toca aquí para actualizar.</string>
+    <!-- Upgrade PIN prompt title. -->
+    <string name="Prompts.UpgradePin.title">Actualizar PIN</string>
+    <!-- Address copied message. -->
+    <string name="Receive.copied">Copiado en el portapapeles.</string>
+    <!-- Share via email button label -->
+    <string name="Receive.emailButton">Correo electrónico</string>
+    <!-- Share button label -->
+    <string name="Receive.share">Compartir</string>
+    <!-- Receive modal title -->
+    <string name="Receive.title">Recibir</string>
+    <!-- Invalid paper key message -->
+    <string name="RecoverWallet.invalid">La clave en papel que acabas de introducir no es válida. Vuelve a comprobar cada palabra e inténtalo de nuevo.</string>
+    <string name="RecoverWallet.next">Siguiente</string>
+    <string name="ReScan.alertAction">Sincronizar</string>
+    <!-- Alert message title -->
+    <string name="ReScan.alertTitle">¿Quieres sincronizar con la cadena de bloques?</string>
+    <!-- Syncing explanation -->
+    <string name="ReScan.body2">Si una transacción se muestra como completada en la red de Litecoin pero no en Loaf.</string>
+    <!-- Syncing explanation -->
+    <string name="ReScan.body3">Obtienes un error repetidamente que dice que tu transacción ha sido rechazada.</string>
+    <!-- Start Sync button label -->
+    <string name="ReScan.buttonTitle">Iniciar sincronización</string>
+    <!-- Sync blockchain view footer -->
+    <string name="ReScan.footer">No podrás enviar dinero mientras se realiza la sincronización con la cadena de bloques.</string>
+    <string name="ReScan.subheader2">¿Cuándo sincronizar?</string>
+    <!-- Paper Key button title -->
+    <string name="SecurityCenter.paperKeyTitle">Clave en papel</string>
+    <!-- Permission required to access camera -->
+    <string name="Send.cameraUnavailabeTitle.android">Loaf no tiene permitido el acceso a la cámara</string>
+    <string name="Send.invalidAddressTitle">Dirección inválida</string>
+    <!-- Is rescanning error message -->
+    <string name="Send.isRescanning">El envío se inhabilita durante un reescaneado completo.</string>
+    <string name="Send.remoteRequestError">No se pudo cargar la solicitud de pago</string>
+    <!-- Send screen title (as in "this is the screen for sending money") -->
+    <string name="Send.title">Enviar</string>
+    <!-- Sync blockchain label -->
+    <string name="Settings.sync">Sincronizar cadena de bloques</string>
+    <!-- Paper key explanation text. -->
+    <string name="StartPaperPhrase.body">Tu clave de papel es la única manera de restaurar tu Loaf si pierdes tu teléfono, o te lo roban, se rompe o se actualiza.\n\nTe mostraremos una lista de palabras para apuntar en un trozo de papel y guardarlo en un sitio seguro.</string>
+    <!-- button label -->
+    <string name="StartPaperPhrase.buttonTitle">Apuntar la clave en papel</string>
+    <string name="SyncingView.header">Sincronizando</string>
+    <!-- Availability status text -->
+    <string name="Transaction.available">Disponible para gastar</string>
+    <!-- Transaction complete label -->
+    <string name="Transaction.complete">Completada</string>
+    <!-- eg. Ending balance: $50.00 -->
+    <string name="Transaction.ending">Saldo final: %1$s</string>
+    <string name="Transaction.invalid">INVÁLIDO</string>
+    <string name="Transaction.starting">Saldo inicial: %1$s</string>
+    <string name="TransactionDetails.commentsHeader">Memo</string>
+    <!-- Empty transaction list message. -->
+    <string name="TransactionDetails.emptyMessage">Tus transacciones aparecerán aquí.</string>
+    <!-- "Received [$5] at [which of my addresses]" => This is the "at [which of my addresses]" part. -->
+    <string name="TransactionDetails.from">en %1$s</string>
+    <string name="TransactionDetails.received">Recibido %1$s</string>
+    <!-- "Sent [$5] to [address]" => This is the "Sent [$5]" part. -->
+    <string name="TransactionDetails.sent">Enviado %1$s</string>
+    <!-- Status section header -->
+    <string name="TransactionDetails.statusHeader">Estado</string>
+    <!-- Transaction Details Title -->
+    <string name="TransactionDetails.title">Detalles de la transacción</string>
+    <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
+    <string name="TransactionDetails.to">a %1$s</string>
+    <!-- Transaction ID header -->
+    <string name="TransactionDetails.txHashHeader">Identificador de transacción de Litecoin</string>
+    <!-- (this transaction was) Received at this address: -->
+    <string name="TransactionDirection.address">Recibido en esta dirección</string>
+    <!-- (this transaction was) Sent to this address: -->
+    <string name="TransactionDirection.to">Enviado a esta dirección</string>
+    <!-- My Address button title -->
+    <string name="UnlockScreen.myAddress">Mi dirección</string>
+    <!-- Reset PIN with Paper Key button label. -->
+    <string name="UnlockScreen.resetPin">Restablecer PIN</string>
+    <!-- Instruction to touch the sensor for fingerprint authentication -->
+    <string name="UnlockScreen.touchIdInstructions.android">Toca el sensor</string>
+    <!-- Device authentication body -->
+    <string name="UnlockScreen.touchIdPrompt.android">Desbloquea tu dispositivo Android para continuar.</string>
+    <string name="ViewOnBlockchain">Ver en cadena de bloques</string>
+    <string name="UnlockScreen.touchIdTitle.android">Se requiere autenticación</string>
+    <!-- PIN creation info. -->
+    <string name="UpdatePin.createInstruction">Tu PIN se usará para desbloquear Loaf y enviar dinero.</string>
+    <!-- Enter current PIN instruction -->
+    <string name="UpdatePin.enterCurrent">Introduce tu PIN actual.</string>
+    <string name="URLHandling.copy">Copiar</string>
+    <string name="WipeWallet.alertMessage">¿Seguro que quieres eliminar esta cartera?</string>
+    <string name="WipeWallet.alertTitle">¿Borrar cartera?</string>
+    <string name="WipeWallet.wipe">Borrar</string>
+    <string name="ManageWallet.balance">Saldo</string>
+    <string name="show_seed_label">Espectáculo</string>
+    <string name="settings_show_seed">Mostrar mi frase inicial</string>
+    <string name="sync_preferences">Preferencia de sincronización: %1$s falsos positivos</string>
+    <string name="radio_low_privacy">Baja privacidad (~19 minutos)</string>
+    <string name="radio_semi_private">Semiprivado (~42 minutos)</string>
+    <string name="radio_anonymous">Anónimo (~77 minutos)</string>
+    <string name="ConfirmationAllFees.Label">Honorarios:</string>
+    <string name="ok">De acuerdo</string>
+    <string name="back">Atrás</string>
+    <string name="your_seed_words">Tus palabras semilla</string>
+    <string name="your_seed_words_desc">"Sólo para ti. \n Es el que te permite enviar."</string>
+    <string name="blockchain_litecoin">Cadena de bloques: Litecoin</string>
+    <string name="i_saved_it_on_paper">Lo guardé en papel o metal.</string>
+    <string name="you_saved_it_right">Lo guardaste, ¿verdad?</string>
+    <string name="you_saved_it_right_desc">¡Pruébalo!\nArrastra las palabras en el orden correcto.</string>
+    <string name="game_and_sync">Juego y sincronización</string>
+    <string name="ready_setup">¿Listo para empezar?</string>
+    <string name="ready_setup_details_1">Esto es solo para ti.</string>
+    <string name="ready_setup_details_2">Configura el código de acceso de la aplicación, abre tu administrador de contraseñas o toma un bolígrafo para registrarlo junto con tu nueva frase inicial.</string>
+    <string name="ready_setup_details_3">¡No lo sabemos ni tenemos copia!</string>
+    <string name="setup_app_passcode">Configurar el código de acceso de la aplicación</string>
+    <string name="setup_app_details_1">Elija una contraseña para desbloquear su Brainwallet</string>
+    <string name="setup_app_details_2">¡No es un código de bloqueo del teléfono!</string>
+    <string name="setup_app_details_3">Hazlo diferente. Hazlo fresco.</string>
+    <string name="you_saved_your_keys">Guardaste tus llaves.</string>
+    <string name="you_saved_your_keys_desc">Aplasta el siguiente nivel.</string>
+    <string name="restore_your_power">Restaura tu poder</string>
+    <string name="restore_your_power_desc">Puedes volver desde donde empezaste.</string>
+    <string name="restore_my_brainwallet">Restaurar mi Brainwallet</string>
+    <string name="clear">Claro</string>
+    <string name="dont_guess_desc">No lo adivines.\n\nTe llevaría \n5,444,517,950,000,000,000,000,000,000,000,000,000,000,000,000,000 intentos.</string>
+    <string name="confirm">Confirmar</string>
+    <string name="confirm_desc">No lo olvidaste ¿verdad? Ingrese nuevamente. O regrese para empezar de nuevo.</string>
+    <string name="restore">Restaurar con frase semilla</string>
+    <string name="incorrect_passcode">Código de acceso incorrecto, ¡inténtelo de nuevo!</string>
+    <string name="down_left_arrow">flecha abajo-izquierda</string>
+    <string name="toggle_dark_mode">alternar-modo-oscuro</string>
+    <string name="tap_drag_a_word">Toca una palabra y arrástrala a su lugar</string>
+    <string name="top_up_title">¿Completar?</string>
+    <string name="top_up_detail_1">Obtén Litecoin en 5 minutos</string>
+    <string name="top_up_button_1">¡Consigue algo de Litecoin!</string>
+    <string name="top_up_button_2">Quizás más tarde.</string>
+    <string name="settings_title_security">Seguridad</string>
+    <string name="settings_title_language">Idioma</string>
+    <string name="settings_title_currency">Divisa</string>
+    <string name="settings_title_games">Juegos</string>
+    <string name="settings_title_support">Apoyo</string>
+    <string name="settings_title_social_media">Redes Sociales</string>
+    <string name="settings_title_lock">Cerrar</string>
+    <string name="settings_title_unlock">Descubrir</string>
+    <string name="settings_title_theme">Tema</string>
+    <string name="settings_title_app_version">Versión de la aplicación:</string>
+    <string name="settings_blockchain_litecoin_button">Sincronización</string>
+    <string name="settings_blockchain_litecoin_description">Duración de la sincronización: &gt;20 minutos</string>
+    <string name="game_title">Juego %1$d:</string>
+    <string name="security_seed_phrase_title">Frase semilla</string>
+    <string name="security_share_data_title">Compartir datos analíticos</string>
+    <string name="security_PIN_button">Actualizar PIN</string>
+    <string name="security_phrase_button">Mostrar</string>
+    <string name="network_fee_options_desc">Tarifa de red (por kb): un valor más alto significa que la transacción se completa antes</string>
+    <string name="network_fee_options_top">Arriba</string>
+    <string name="network_fee_options_medium">Medio</string>
+    <string name="network_fee_options_low">Bajo</string>
+    <string name="settings_title_sync_metadata">Sincronizar metadatos:</string>
+    <string name="buy_ltc">Comprar LTC</string>
+    <string name="powered_by_moonpay">Desarrollado por Moonpay</string>
+    <string name="loading">Cargando...</string>
+    <string name="buy_litecoin_fiat_amount_validation_min">El monto está por debajo del límite mínimo (%1$f)</string>
+    <string name="buy_litecoin_fiat_amount_validation_max">El importe supera el límite máximo (%1$f)</string>
+    <string name="buy_litecoin_title">Comprar Litecoin</string>
+    <string name="buy_litecoin_desc">Se depositará en su dirección LTC:</string>
+    <string name="buy_litecoin_button_moonpay">Compra con Moonpay</string>
+    <string name="new_address">Nueva dirección</string>
+    <string name="bottom_nav_item_buy_receive_title">Comprar / Recibir</string>
+    <string name="custom">Personalizado</string>
+    <string name="reset_start_over">Restablecer / Empezar de nuevo</string>
+    <string name="cta_export_transaction">Exportar datos de transacciones</string>
+    <string name="game_hub_title">Centro de juegos</string>
+    <string name="game_hub_tagline">¿Eres lo suficientemente bueno para ser el número 1?</string>
+    <string name="send_tab_description">Ícono de avión de papel para representar la acción de Enviar</string>
+    <string name="buy_receive_tab_description">Dos flechas que representan comprar y recibir Litecoin</string>
+    <string name="game_hub_tab_description">control de videojuegos</string>
+    <string name="history_tab_description">flecha circular girando en sentido antihorario</string>
+    <string name="history_title">Historial</string>
+    <string name="my_balance">MI SALDO</string>
+    <string name="no_internet_dialog_title">¡Sincronización no disponible sin internet!</string>
+    <string name="no_internet_dialog_subtitle">Por favor, reconéctate para completar la sincronización.</string>
+    <string name="current_transaction_count">Transacciones en cartera:</string>
+    <string name="home_tab_description">dibujo sencillo de una casa</string>
+    <string name="home_icon_label">Inicio</string>
+    <string name="memo_label">"Memo: "</string>
+    <string name="block_height_label">"Bloque: "</string>
+    <string name="date_label">"Fecha: "</string>
+    <string name="amount_label">"Monto: "</string>
+    <string name="fees_label">"Comisiones: "</string>
+    <string name="no_transaction_detail_row">Nada aún. ¡Recarga ahora!</string>
+    <string name="no_transaction_title_row">HISTORIAL DE TRANSACCIONES</string>
+    <string name="recipient_label">Destinatario:</string>
+    <string name="send_litecoin_label">Enviar Litecoin</string>
+    <string name="confirm_send_label">Confirma los detalles del envío:</string>
+    <string name="edit_send_details">Editar</string>
+    <string name="network_fees_label">Comisiones de red</string>
+    <string name="service_fees_label">Comisiones de servicio</string>
+    <string name="amount_in_fiat_label">Cantidad en Moneda Fiduciaria</string>
+    <string name="balance_label">Saldo:</string>
+    <string name="exchange_rate_label">Tipo de cambio:</string>
+    <string name="send_error_message">Ingresa una dirección LTC y una cantidad válidas para continuar</string>
+    <string name="enter_pin">Ingresa el PIN</string>
+    <string name="tutorials_label">Tutoriales</string>
+    <string name="rice_partner_03_tagline">¡Recarga en 5 minutos con nuestro socio!</string>
+    <string name="unagi_social_01_tagline">¡Haz clic y síguenos!</string>
+    <string name="export_transaction_button_title">Exportar todas las transacciones</string>
+    <string name="copy_tx_details">Copiar detalles de la transacción</string>
+    <string name="all_label">Todas</string>
+    <string name="received_label">Recibidas</string>
+    <string name="sent_label">Enviadas</string>
+    <string name="ltc_price_label">Precio LTC</string>
+    <string name="send_tutorial_title">Cómo enviar Litecoin</string>
+    <string name="brainwallet_walkthrough_title">Tutorial de Brainwallet</string>
+    <string name="brainwallet_walkthrough_description">Prueba todas las características de Brainwallet, desde enviar y recibir criptomonedas hasta gestionar tus claves.</string>
+    <string name="send_tutorial_description">Sigue los pasos sencillos para enviar LTC a la cartera de otra persona. ¡Lo recibirá en segundos!</string>
+    <string name="walkthrough_title_1">1. Verifica tu saldo</string>
+    <string name="walkthrough_description_1">No puedes enviar si es cero o se está sincronizando. Recarga en 5 minutos con MoonPay si es necesario.</string>
+    <string name="tap_moonpay_callout_title">¡Toca aquí y recarga!</string>
+    <string name="walkthrough_title_2">2. Configuración y Modo Oscuro</string>
+    <string name="walkthrough_description_2">Personaliza tocando Configuración en la esquina superior derecha. Establece tu preferencia de Modo Oscuro tocando el  en la esquina superior izquierda.</string>
+    <string name="walkthrough_title_3">Revisa tus transacciones</string>
+    <string name="walkthrough_description_3">Cuando recibas transacciones, aparecerán aquí. Desliza hacia arriba y hacia abajo para verificar. Toca el filtro para alternar entre Todas, Recibidas o Enviadas.</string>
+    <string name="walkthrough_title_3a">¡Profundiza!</string>
+    <string name="walkthrough_description_3a">Toca Historial para mostrar más detalles y expandir la vista. Desliza hacia arriba o hacia abajo para desplazarte por toda la información.</string>
+    <string name="walkthrough_title_4">Comprueba el precio de LTC</string>
+    <string name="walkthrough_description_4">Brainwallet actualiza el precio de Litecoin (LTC) regularmente. Elige tu moneda local para obtener la tasa deslizando. ¡Usa tu bandera como guía!</string>
+    <string name="send_tutorial_title_1a">2. Toca la pestaña Enviar</string>
+    <string name="send_tutorial_description_1a">¿Saldo superior a cero? Cambia entre moneda local o LTC para determinar cuánto enviar. Ajusta la comisión de red en configuración</string>
+    <string name="send_tutorial_title_3a">3. Establece los valores</string>
+    <string name="send_tutorial_description_3a">¿Tienes algo de LTC? Cambia tu moneda fiduciaria local para determinar cuánto puedes enviar. O calcula en LTC. Ve a configuración para ajustar tu comisión de red preferida</string>
+    <string name="send_tutorial_title_3b">¡Verifica antes de enviar!</string>
+    <string name="send_tutorial_description_3b">Escanea o pega la dirección de destino. ¡Verifica dos veces! Cambia tu moneda fiduciaria local para determinar cuánto puedes enviar. Añade una nota como recordatorio útil. Toca Continuar.</string>
+    <string name="Send.cameraUnavailabeMessage.android">Permitir acceso a la cámara en Configuración</string>
+    <string name="shop_tagline">¡Compra Tarjetas de Regalo con LTC!</string>
+    <string name="security_brainwallet_phrase_title">Frase Brainwallet</string>
+    <string name="pick_emojis_title">Elige 3 Emojis</string>
+    <string name="pick_emojis_button_title">Elige 3 Emojis Únicos</string>
+    <string name="pick_emojis_description">Toca una casilla. Muestra u oculta palabras para elegir tus emojis. Toca un emoji. Cada emoji debe ser diferente.</string>
+    <string name="how_to_choose_emojis_title">Elige tus 3 emojis para el juego</string>
+    <string name="how_to_choose_emojis_description">Aquí es donde construyes tu Brainwallet real. Memoriza tu frase de recuperación jugando.</string>
+    <string name="how_to_choose_emojis_bullet_one_title">Elige tus primeros 3 emojis</string>
+    <string name="how_to_choose_emojis_bullet_one_description">Hay 12 palabras de recuperación en tu frase. Usa las primeras 3 palabras para elegir.</string>
+    <string name="how_to_choose_emojis_bullet_two_title">Emojis con significado</string>
+    <string name="how_to_choose_emojis_bullet_two_description">Usa coincidencias con la palabra como limón. O, amarillo. ¡O no! ¡Tú decides!</string>
+    <string name="how_to_choose_emojis_bullet_three_title">Recuperación en tu memoria</string>
+    <string name="how_to_choose_emojis_bullet_three_description">Ve el emoji, recordarás la palabra de recuperación. Memoriza tu emoji...¡consigue PUNTOS!</string>
+    <string name="lets_play_label">Emojis configurados. ¡Vamos a jugar!</string>
+    <string name="your_emojis_title">Tus Emojis Brainwallet</string>
+    <string name="your_emojis_description">Elegiste estos emojis para el juego y te ayudan a recordar tu frase de recuperación</string>
+    <string name="your_emojis_reset">Borrar emojis</string>
+    <string name="Send.unlockDeepLink">Desbloquea... la ventana de envío se abrirá con esta dirección.</string>
+    <string name="trusted_ltc_node">Nodo LTC de confianza:</string>
+    <string name="set_node_ip_address">Establecer dirección IP</string>
+    <string name="trusted_node_entry_title">Establecer nodo Litecoin de confianza / Par SPV</string>
+    <string name="trusted_node_entry_description">Ingresa la dirección IPv4 y puerto del nodo Litecoin con el que tu Brainwallet debe sincronizarse.</string>
+    <string name="trusted_node_entry_ip_label">Dirección IP</string>
+    <string name="trusted_node_entry_port_label">Puerto</string>
+    <string name="trusted_node_entry_error">Ingresa una dirección IPv4 válida, p. ej. 192.168.1.10 o 192.168.1.10:9333</string>
+    <string name="trusted_node_entry_save">Guardar nodo de confianza</string>
+    <string name="peer_sync_mode">Modo de sincronización de pares</string>
+    <string name="peer_sync_description">Establece pares spv en la red principal de Litecoin o un par de confianza con el que sincronizar la cadena de bloques</string>
+    <string name="peer_toggle_label">Alternar modo</string>
+    <string name="mainnet_peer_label">Red principal de Litecoin</string>
+</resources>

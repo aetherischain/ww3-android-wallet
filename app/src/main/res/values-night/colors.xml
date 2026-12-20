@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--  dark scheme  -->
+    <color name="surface">@color/midnight</color>
+    <color name="content">@color/white</color>
+</resources>

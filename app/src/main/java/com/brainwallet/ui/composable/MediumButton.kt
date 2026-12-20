@@ -1,0 +1,48 @@
+package com.brainwallet.ui.composable
+
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.brainwallet.ui.theme.DesignTheme
+
+@Composable
+fun MediumTextButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    colors: ButtonColors = ButtonDefaults.buttonColors(
+        containerColor = DesignTheme.colors.surface,
+        contentColor = DesignTheme.colors.content
+    ),
+    shape: Shape = ButtonDefaults.shape,
+    content: @Composable RowScope.() -> Unit
+) {
+    FilledTonalButton(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(45.dp),
+        onClick = onClick,
+        colors = colors,
+        shape = shape,
+        content = content
+    )
+}
+
+@Preview
+@Composable
+fun MediumTextButtonPreview() {
+    MediumTextButton(
+        modifier = TODO(),
+        onClick = TODO(),
+        colors = TODO(),
+        shape = TODO(),
+        content = TODO()
+    )
+}

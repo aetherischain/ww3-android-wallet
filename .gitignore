@@ -1,0 +1,57 @@
+# Gradle files
+.gradle/
+**/.gradle/
+build/
+**/build/
+.kotlin/
+**/.kotlin/
+android-develop/
+android-develop.zip
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+!releases/*.apk
+output.json
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services (e.g. APIs or Firebase)
+app/google-services.json
+/app/google-services.json
+google-services.json
+
+# Android Profiling
+*.hprof
+app/.DS_Store
+.DS_Store
+app/src/.DS_Store
+/app/src/.DS_Store
+/app/src/main/.DS_Store
+
+# Service files
+/app/src/main/assets/service-data.json
+/app/src/main/assets/canary-file.json
+service-data.json
+canary-file.json
+
+# Claude
+.claude/
+CLAUDE.local.md
