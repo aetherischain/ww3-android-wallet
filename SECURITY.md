@@ -32,5 +32,5 @@ When reporting, please include:
 
 | Version | Supported |
 | ------- | :-------: |
-| `WW3-Wallet-beta1` (latest `main`) | Yes |
+| `WW3-Wallet-beta2` (`v4.14.0-beta2`, latest `main`) | Yes |
 | Older builds | No |

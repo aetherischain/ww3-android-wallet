@@ -225,6 +225,12 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getWa
 JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRWalletManager_registerExplorerTransaction(
         JNIEnv *env, jobject thiz, jbyteArray rawTx, jint blockHeight, jlong timeStamp);
 
+JNIEXPORT jstring JNICALL Java_com_brainwallet_wallet_BRWalletManager_getStakingUtxos(
+        JNIEnv *env, jobject thiz);
+
+JNIEXPORT jbyteArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_tryStakeSplitTransaction(
+        JNIEnv *env, jobject thiz, jobjectArray jAddresses, jlongArray jAmounts);
+
 #ifdef __cplusplus
 }
 #endif

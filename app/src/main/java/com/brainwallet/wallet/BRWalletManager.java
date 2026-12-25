@@ -691,4 +691,8 @@ public class BRWalletManager implements WalletOperations,
 
     public native boolean registerExplorerTransaction(byte[] rawTx, int blockHeight, long timeStamp);
 
+    public native String getStakingUtxos();
+
+    public native byte[] tryStakeSplitTransaction(String[] addresses, long[] amounts);
+
 }

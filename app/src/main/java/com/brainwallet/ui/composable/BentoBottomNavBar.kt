@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,6 +52,7 @@ fun BentoBottomNavBar(
     val items: List<Triple<Wwc3Tab, String, ImageVector>> = listOf(
         Triple(Wwc3Tab.HOME, "Acasă", Icons.Rounded.Home),
         Triple(Wwc3Tab.WALLET, "Portofel", Icons.Outlined.AccountBalanceWallet),
+        Triple(Wwc3Tab.STAKE, "Stake", Icons.Rounded.Layers),
         Triple(Wwc3Tab.MARKET, "Piață", Icons.Outlined.ShoppingCart),
         Triple(Wwc3Tab.SETTINGS, "Setări", Icons.Rounded.Settings)
     )

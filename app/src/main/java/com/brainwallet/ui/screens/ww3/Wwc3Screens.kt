@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Contrast
@@ -51,11 +53,13 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -72,9 +76,11 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,7 +93,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -96,6 +104,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.brainwallet.BuildConfig
 import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.data.model.CurrencyEntity
@@ -105,8 +114,11 @@ import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.tools.manager.BRClipboardManager
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.FeeManager
+import com.brainwallet.tools.manager.GitHubUpdateManager
+import com.brainwallet.tools.manager.GitHubUpdateState
 import com.brainwallet.tools.util.BRExchange.ONE_LITECOIN_OF_LITOSHIS
 import com.brainwallet.tools.util.TrustedNode
+import com.brainwallet.tools.util.Wwc3StakingCalculator
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoState
 import com.brainwallet.ui.bentosections.transactionbento.subscreens.TransactionDetail
 import com.brainwallet.ui.screens.main.MainScreenState
@@ -129,6 +141,7 @@ import com.brainwallet.ui.theme.ww3SurfaceLight
 import com.brainwallet.ui.theme.ww3TextMuted
 import com.brainwallet.ui.theme.ww3TextPrimary
 import com.brainwallet.wallet.BRWalletManager
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
@@ -139,6 +152,7 @@ import java.util.Locale
 enum class Wwc3Tab {
     HOME,
     WALLET,
+    STAKE,
     MARKET,
     SETTINGS
 }
@@ -149,25 +163,25 @@ private enum class HistoryDirectionFilter {
     SENT
 }
 
-private const val WWC3_EXPLORER_URL = "http://5.189.147.158:3030"
-private const val WWC3_GITHUB_RELEASES_URL = "https://github.com/Waya-Wolf/WWC3/releases"
+internal const val WWC3_EXPLORER_URL = "http://5.189.147.158:3030"
+private const val WWC3_GITHUB_RELEASES_URL = GitHubUpdateManager.REPO_WEB_URL
 private const val WWC3_QUTRADE_URL = "https://qutrade.io"
 private const val WWC3_CRATEX_URL = "https://cratex.io"
 
 @Composable
-private fun ww3Surface(isDarkMode: Boolean): Color =
+internal fun ww3Surface(isDarkMode: Boolean): Color =
     if (isDarkMode) ww3SurfaceDark else ww3SurfaceLight
 
 @Composable
-private fun ww3Border(isDarkMode: Boolean): Color =
+internal fun ww3Border(isDarkMode: Boolean): Color =
     if (isDarkMode) ww3BorderDark else ww3BorderLight
 
 @Composable
-private fun wwc3PrimaryText(isDarkMode: Boolean): Color =
+internal fun wwc3PrimaryText(isDarkMode: Boolean): Color =
     if (isDarkMode) ww3TextPrimary else Color(0xFF0E1117)
 
 @Composable
-private fun wwc3SecondaryText(isDarkMode: Boolean): Color =
+internal fun wwc3SecondaryText(isDarkMode: Boolean): Color =
     if (isDarkMode) ww3TextMuted else Color(0xFF64748B)
 
 fun formatWwc3Coins(coins: BigDecimal): String {
@@ -185,7 +199,7 @@ fun shortWwc3Address(address: String?): String {
     }
 }
 
-private fun openExternalUrl(context: Context, url: String) {
+internal fun openExternalUrl(context: Context, url: String) {
     runCatching {
         CustomTabsIntent.Builder().build().launchUrl(context, Uri.parse(url))
     }.onFailure {
@@ -211,6 +225,7 @@ fun Wwc3HomeDashboard(
     onViewAllHistoryClick: () -> Unit,
     onOpenNodesClick: () -> Unit,
     onOpenTerminalClick: () -> Unit = onOpenNodesClick,
+    onOpenStakeClick: () -> Unit = {},
     onTxClick: (TxItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -240,19 +255,33 @@ fun Wwc3HomeDashboard(
                     tint = primaryText
                 )
             }
-            Text(
-                text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = primaryText, fontWeight = FontWeight.Bold)) {
-                        append("WALLET ")
-                    }
-                    withStyle(SpanStyle(color = accent, fontWeight = FontWeight.Bold)) {
-                        append("WW3")
-                    }
-                },
-                fontFamily = IBMPlexSans,
-                fontSize = 18.sp,
-                letterSpacing = 1.sp
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.ww3_logo),
+                    contentDescription = "WW3 Logo",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(CircleShape)
+                        .border(1.dp, accent.copy(alpha = 0.7f), CircleShape)
+                )
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = primaryText, fontWeight = FontWeight.Bold)) {
+                            append("WALLET ")
+                        }
+                        withStyle(SpanStyle(color = accent, fontWeight = FontWeight.Bold)) {
+                            append("WW3")
+                        }
+                    },
+                    fontFamily = IBMPlexSans,
+                    fontSize = 18.sp,
+                    letterSpacing = 1.sp
+                )
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -530,6 +559,63 @@ fun Wwc3HomeDashboard(
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
+
+        // Compact Staking Banner
+        val rewardPreview = remember(latestHeight) {
+            val sat = Wwc3StakingCalculator.posBlockRewardSatoshis(maxOf(latestHeight.toLong() + 1L, 1L))
+            formatWwc3Coins(BigDecimal(sat).divide(BigDecimal(ONE_LITECOIN_OF_LITOSHIS), 6, BWConstants.ROUNDING_MODE))
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(ww3Surface(isDarkMode))
+                .border(1.dp, ww3Purple.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                .clickable(onClick = onOpenStakeClick)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(ww3Purple.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.Bolt, contentDescription = null, tint = ww3Purple, modifier = Modifier.size(20.dp))
+                }
+                Column {
+                    Text(
+                        text = "Stake WW3 (PoS 1440 blocuri)",
+                        fontFamily = IBMPlexSans,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        color = primaryText
+                    )
+                    Text(
+                        text = "Recompensă bloc: $rewardPreview WW3 · Loturi UTXO",
+                        fontFamily = IBMPlexSans,
+                        fontSize = 11.sp,
+                        color = secondaryText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Text(
+                text = "Deschide →",
+                fontFamily = IBMPlexSans,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = accent
+            )
         }
 
         // RECENT TRANSACTIONS
@@ -1205,10 +1291,15 @@ fun Wwc3SettingsScreen(
 
     var expandSecurity by remember { mutableStateOf(false) }
     var expandNetworks by remember { mutableStateOf(false) }
+    var expandUpdates by remember { mutableStateOf(false) }
     var expandHelp by remember { mutableStateOf(false) }
     var showNodeSheet by remember { mutableStateOf(false) }
     var showLanguageSheet by remember { mutableStateOf(false) }
     var showCurrencySheet by remember { mutableStateOf(false) }
+    val updaterScope = rememberCoroutineScope()
+    val updateState by GitHubUpdateManager.state.collectAsState()
+    var autoCheckUpdates by remember { mutableStateOf(GitHubUpdateManager.isAutoCheckEnabled(context)) }
+    var autoDownloadUpdates by remember { mutableStateOf(GitHubUpdateManager.isAutoDownloadEnabled(context)) }
 
     Column(
         modifier = modifier
@@ -1230,16 +1321,15 @@ fun Wwc3SettingsScreen(
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
+            Image(
+                painter = painterResource(R.drawable.ww3_logo),
+                contentDescription = "WW3 Logo",
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(54.dp)
                     .clip(CircleShape)
-                    .background(ww3Surface(settingsState.darkMode))
-                    .border(1.5.dp, accent.copy(alpha = 0.6f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Rounded.Person, contentDescription = null, tint = secondaryText, modifier = Modifier.size(30.dp))
-            }
+                    .border(1.5.dp, accent.copy(alpha = 0.6f), CircleShape)
+            )
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -1478,7 +1568,158 @@ fun Wwc3SettingsScreen(
             onClick = onOpenTerminalClick
         )
 
-        // 5. Language (+ Currency selector)
+        // 5. GitHub Auto-Updates
+        val updateTrailing = when (val st = updateState) {
+            is GitHubUpdateState.ReadyToInstall -> "Gata: ${st.release.versionName}"
+            is GitHubUpdateState.UpdateAvailable -> "Nou: ${st.release.versionName}"
+            is GitHubUpdateState.Downloading -> "${st.progressPercent}%"
+            is GitHubUpdateState.Checking -> "Verifică..."
+            else -> BuildConfig.VERSION_NAME
+        }
+        Wwc3SettingRowCard(
+            icon = Icons.Rounded.SystemUpdate,
+            title = "Actualizări GitHub (Auto-Update)",
+            trailingText = updateTrailing,
+            isDarkMode = settingsState.darkMode,
+            onClick = { expandUpdates = !expandUpdates }
+        )
+        AnimatedVisibility(visible = expandUpdates) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (settingsState.darkMode) ww3SurfaceDarkAlt else Color(0xFFF1F5F9))
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "Versiune curentă: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    fontFamily = IBMPlexSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    color = primaryText
+                )
+                Text(
+                    text = "Sursă: ${GitHubUpdateManager.REPO_OWNER}/${GitHubUpdateManager.REPO_NAME}",
+                    fontFamily = IBMPlexSans,
+                    fontSize = 11.sp,
+                    color = secondaryText
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Verificare automată la pornire",
+                        fontFamily = IBMPlexSans,
+                        fontSize = 12.sp,
+                        color = primaryText,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = autoCheckUpdates,
+                        onCheckedChange = { enabled ->
+                            autoCheckUpdates = enabled
+                            GitHubUpdateManager.setAutoCheckEnabled(context, enabled)
+                        },
+                        colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = Color(0xFF0A140F))
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Descărcare automată APK nou",
+                        fontFamily = IBMPlexSans,
+                        fontSize = 12.sp,
+                        color = primaryText,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = autoDownloadUpdates,
+                        onCheckedChange = { enabled ->
+                            autoDownloadUpdates = enabled
+                            GitHubUpdateManager.setAutoDownloadEnabled(context, enabled)
+                        },
+                        colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = Color(0xFF0A140F))
+                    )
+                }
+                when (val st = updateState) {
+                    is GitHubUpdateState.Downloading -> {
+                        LinearProgressIndicator(
+                            progress = { (st.progressPercent / 100f).coerceIn(0f, 1f) },
+                            modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape),
+                            color = accent,
+                            trackColor = ww3Border(settingsState.darkMode)
+                        )
+                        Text(
+                            text = "Se descarcă ${st.release.versionName}: ${st.progressPercent}%",
+                            fontFamily = IBMPlexSans,
+                            fontSize = 11.sp,
+                            color = accent
+                        )
+                    }
+                    is GitHubUpdateState.ReadyToInstall -> {
+                        Button(
+                            onClick = { GitHubUpdateManager.launchApkInstaller(context, st.apkFile) },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
+                        ) {
+                            Text("Instalează ${st.release.versionName}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                    }
+                    is GitHubUpdateState.UpdateAvailable -> {
+                        Button(
+                            onClick = {
+                                updaterScope.launch { GitHubUpdateManager.downloadUpdate(context, st.release) }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color(0xFF0A140F))
+                        ) {
+                            Text("Descarcă ${st.release.versionName}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                    }
+                    is GitHubUpdateState.UpToDate -> {
+                        Text(
+                            text = "Ai deja cea mai nouă versiune (${st.currentVersionName}).",
+                            fontFamily = IBMPlexSans,
+                            fontSize = 12.sp,
+                            color = accent
+                        )
+                    }
+                    is GitHubUpdateState.Error -> {
+                        Text(
+                            text = st.message,
+                            fontFamily = IBMPlexSans,
+                            fontSize = 12.sp,
+                            color = ww3Red
+                        )
+                    }
+                    GitHubUpdateState.Checking -> {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            CircularProgressIndicator(modifier = Modifier.size(14.dp), color = accent, strokeWidth = 2.dp)
+                            Text("Se verifică GitHub Releases...", fontFamily = IBMPlexSans, fontSize = 12.sp, color = secondaryText)
+                        }
+                    }
+                    GitHubUpdateState.Idle -> Unit
+                }
+                OutlinedButton(
+                    onClick = {
+                        updaterScope.launch { GitHubUpdateManager.checkForUpdates(context, force = true) }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Verifică actualizări acum", fontSize = 12.sp, color = primaryText)
+                }
+            }
+        }
+
+        // 6. Language (+ Currency selector)
         Wwc3SettingRowCard(
             icon = Icons.Rounded.Language,
             title = "Language",

@@ -70,6 +70,8 @@ import com.brainwallet.navigation.Route
 import com.brainwallet.navigation.UiEffect
 import com.brainwallet.tools.animation.BRAnimator
 import com.brainwallet.tools.manager.BRSharedPrefs
+import com.brainwallet.tools.manager.GitHubUpdateManager
+import com.brainwallet.tools.manager.GitHubUpdateState
 import com.brainwallet.tools.util.withTheme
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoEvent
 import com.brainwallet.ui.bentosections.balancebento.BalanceBentoScreen
@@ -105,6 +107,7 @@ import com.brainwallet.ui.screens.ww3.Wwc3HomeDashboard
 import com.brainwallet.ui.screens.ww3.Wwc3MarketScreen
 import com.brainwallet.ui.screens.ww3.Wwc3SettingsScreen
 import com.brainwallet.ui.screens.ww3.Wwc3SpvTerminalModal
+import com.brainwallet.ui.screens.ww3.Wwc3StakeScreen
 import com.brainwallet.ui.screens.ww3.Wwc3Tab
 import com.brainwallet.ui.theme.BrainwalletAppTheme
 import com.brainwallet.ui.theme.bentoClearGradient
@@ -158,6 +161,8 @@ fun MainScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val balanceState by balanceViewModel.state.collectAsStateWithLifecycle()
     val settingsState by settingsViewModel.state.collectAsStateWithLifecycle()
+    val updateState by GitHubUpdateManager.state.collectAsStateWithLifecycle()
+    val dismissedUpdateCode by GitHubUpdateManager.dismissedVersionCode.collectAsStateWithLifecycle()
     val address = BRSharedPrefs.getReceiveAddress(context)
 
     // / Splash setup vars
@@ -193,6 +198,10 @@ fun MainScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
         viewModel.onPause()
         balanceViewModel.onPause()
+    }
+
+    LaunchedEffect(Unit) {
+        GitHubUpdateManager.checkForUpdatesIfDue(context)
     }
 
     LaunchedEffect(Unit) {
@@ -329,6 +338,7 @@ fun MainScreen(
                             onViewAllHistoryClick = { selectedTab = Wwc3Tab.WALLET },
                             onOpenNodesClick = { showSpvTerminal = true },
                             onOpenTerminalClick = { showSpvTerminal = true },
+                            onOpenStakeClick = { selectedTab = Wwc3Tab.STAKE },
                             onTxClick = { tx -> selectedTxForDetail = tx }
                         )
 
@@ -338,6 +348,15 @@ fun MainScreen(
                             isDarkMode = isDarkMode,
                             onBack = { selectedTab = Wwc3Tab.HOME },
                             onExportClick = { viewModel.onEvent(MainScreenEvent.OnExportTransactions) }
+                        )
+
+                        Wwc3Tab.STAKE -> Wwc3StakeScreen(
+                            mainState = state,
+                            balanceState = balanceState,
+                            receiveAddress = address,
+                            isDarkMode = isDarkMode,
+                            onBack = { selectedTab = Wwc3Tab.HOME },
+                            onRefreshWallet = { viewModel.onEvent(MainScreenEvent.OnLoad(context)) }
                         )
 
                         Wwc3Tab.MARKET -> Wwc3MarketScreen(
@@ -531,6 +550,74 @@ fun MainScreen(
                 explorerHeight = maxOf(balanceState.currentBlockHeight, state.ltcStats.currentBlockHeight),
                 onRefreshExplorer = { viewModel.onEvent(MainScreenEvent.OnLoad(context)) },
                 onDismiss = { showSpvTerminal = false }
+            )
+        }
+
+        val pendingUpdateRelease = when (val st = updateState) {
+            is GitHubUpdateState.ReadyToInstall -> st.release
+            is GitHubUpdateState.UpdateAvailable -> st.release
+            else -> null
+        }
+        if (pendingUpdateRelease != null &&
+            dismissedUpdateCode != pendingUpdateRelease.versionCode &&
+            !GitHubUpdateManager.isUpdateDismissed(context, pendingUpdateRelease.versionCode)
+        ) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = {
+                    GitHubUpdateManager.dismissUpdateBanner(context, pendingUpdateRelease.versionCode)
+                },
+                containerColor = if (isDarkMode) ww3SurfaceDark else ww3BgLight,
+                title = {
+                    androidx.compose.material3.Text(
+                        text = if (updateState is GitHubUpdateState.ReadyToInstall) {
+                            "Actualizare gata de instalare"
+                        } else {
+                            "Actualizare WW3 disponibilă"
+                        },
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                    )
+                },
+                text = {
+                    androidx.compose.material3.Text(
+                        text = buildString {
+                            append("Versiune nouă pe GitHub: ${pendingUpdateRelease.versionName}")
+                            if (pendingUpdateRelease.releaseNotes.isNotBlank()) {
+                                append("\n\n")
+                                append(pendingUpdateRelease.releaseNotes.take(260))
+                            }
+                        }
+                    )
+                },
+                confirmButton = {
+                    androidx.compose.material3.Button(
+                        onClick = {
+                            when (val st = updateState) {
+                                is GitHubUpdateState.ReadyToInstall -> {
+                                    GitHubUpdateManager.launchApkInstaller(context, st.apkFile)
+                                }
+                                is GitHubUpdateState.UpdateAvailable -> {
+                                    scope.launch {
+                                        GitHubUpdateManager.downloadUpdate(context, st.release)
+                                    }
+                                }
+                                else -> Unit
+                            }
+                        }
+                    ) {
+                        androidx.compose.material3.Text(
+                            if (updateState is GitHubUpdateState.ReadyToInstall) "Instalează" else "Descarcă"
+                        )
+                    }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(
+                        onClick = {
+                            GitHubUpdateManager.dismissUpdateBanner(context, pendingUpdateRelease.versionCode)
+                        }
+                    ) {
+                        androidx.compose.material3.Text("Mai târziu")
+                    }
+                }
             )
         }
     }

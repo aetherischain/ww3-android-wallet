@@ -5,6 +5,7 @@
 #include "BRBIP39Mnemonic.h"
 #include "BRBase58.h"
 #include <assert.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <BRBIP38Key.h>
@@ -340,13 +341,17 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getTr
     //Find the class and populate the array of objects of this class
     jclass txClass = (*env)->FindClass(env, "com/brainwallet/presenter/entities/TxItem");
     jobjectArray txObjects = (*env)->NewObjectArray(env, (jsize) txCount, txClass, 0);
-    jobjectArray globalTxs = (*env)->NewGlobalRef(env, txObjects);
     jmethodID txObjMid = (*env)->GetMethodID(env, txClass, "<init>",
                                              "(JI[BLjava/lang/String;JJJ[Ljava/lang/String;[Ljava/lang/String;JI[JZ)V");
     jclass stringClass = (*env)->FindClass(env, "java/lang/String");
 
     for (int i = 0; i < txCount; i++) {
-        if (!_wallet) return NULL;
+        if (!_wallet) {
+            if (transactions_sqlite) free(transactions_sqlite);
+            (*env)->DeleteLocalRef(env, txClass);
+            (*env)->DeleteLocalRef(env, stringClass);
+            return NULL;
+        }
         BRTransaction *tempTx = transactions_sqlite[i];
         jboolean isValid = (jboolean) ((BRWalletTransactionIsValid(_wallet, tempTx) == 1) ? JNI_TRUE
                                                                                           : JNI_FALSE);
@@ -427,7 +432,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getTr
                                              JtxSize,
                                              JoutAmounts, isValid);
 
-        (*env)->SetObjectArrayElement(env, globalTxs, (jsize) (txCount - 1 - i), txObject);
+        (*env)->SetObjectArrayElement(env, txObjects, (jsize) (txCount - 1 - i), txObject);
         (*env)->DeleteLocalRef(env, txObject);
         (*env)->DeleteLocalRef(env, JfromAddresses);
         (*env)->DeleteLocalRef(env, JtoAddresses);
@@ -442,7 +447,9 @@ JNIEXPORT jobjectArray JNICALL Java_com_brainwallet_wallet_BRWalletManager_getTr
         transactions_sqlite = NULL;
     }
 
-    return globalTxs;
+    (*env)->DeleteLocalRef(env, txClass);
+    (*env)->DeleteLocalRef(env, stringClass);
+    return txObjects;
 }
 
 JNIEXPORT jboolean JNICALL
@@ -1191,5 +1198,113 @@ Java_com_brainwallet_wallet_BRWalletManager_registerExplorerTransaction(JNIEnv *
         return JNI_FALSE;
     }
     return JNI_TRUE;
+}
+
+JNIEXPORT jstring JNICALL
+Java_com_brainwallet_wallet_BRWalletManager_getStakingUtxos(JNIEnv *env, jobject thiz) {
+    if (!_wallet) return (*env)->NewStringUTF(env, "");
+    size_t count = BRWalletUTXOs(_wallet, NULL, 0);
+    if (count == 0) return (*env)->NewStringUTF(env, "");
+    BRUTXO *utxos = calloc(count, sizeof(BRUTXO));
+    if (!utxos) return (*env)->NewStringUTF(env, "");
+    count = BRWalletUTXOs(_wallet, utxos, count);
+
+    size_t cap = count * 160 + 64;
+    char *buf = malloc(cap);
+    if (!buf) {
+        free(utxos);
+        return (*env)->NewStringUTF(env, "");
+    }
+    buf[0] = '\0';
+    size_t off = 0;
+
+    for (size_t i = 0; i < count; i++) {
+        BRTransaction *tx = BRWalletTransactionForHash(_wallet, utxos[i].hash);
+        if (!tx || utxos[i].n >= tx->outCount) continue;
+        UInt256 rev = UInt256Reverse(utxos[i].hash);
+        uint64_t amt = tx->outputs[utxos[i].n].amount;
+        uint32_t bh = tx->blockHeight;
+        uint32_t ts = tx->timestamp;
+        const char *addr = tx->outputs[utxos[i].n].address;
+        if (off + 180 >= cap) {
+            cap *= 2;
+            char *nbuf = realloc(buf, cap);
+            if (!nbuf) break;
+            buf = nbuf;
+        }
+        int n = snprintf(buf + off, cap - off,
+                         "UTXO|%s|%u|%"PRIu64"|%"PRIu32"|%"PRIu32"|%s\n",
+                         u256hex(rev), utxos[i].n, amt, bh, ts, addr ? addr : "");
+        if (n > 0 && off + (size_t) n < cap) off += (size_t) n;
+    }
+
+    free(utxos);
+    jstring res = (*env)->NewStringUTF(env, buf);
+    free(buf);
+    return res;
+}
+
+JNIEXPORT jbyteArray JNICALL
+Java_com_brainwallet_wallet_BRWalletManager_tryStakeSplitTransaction(JNIEnv *env, jobject thiz,
+                                                                      jobjectArray jAddresses,
+                                                                      jlongArray jAmounts) {
+    if (!_wallet || !jAddresses || !jAmounts) return NULL;
+    jsize outCount = (*env)->GetArrayLength(env, jAddresses);
+    jsize amtCount = (*env)->GetArrayLength(env, jAmounts);
+    if (outCount <= 0 || outCount > 32 || amtCount != outCount) return NULL;
+
+    jlong *amounts = (*env)->GetLongArrayElements(env, jAmounts, NULL);
+    if (!amounts) return NULL;
+
+    BRTxOutput *outputs = calloc((size_t) outCount, sizeof(BRTxOutput));
+    if (!outputs) {
+        (*env)->ReleaseLongArrayElements(env, jAmounts, amounts, JNI_ABORT);
+        return NULL;
+    }
+
+    int valid = 1;
+    for (jsize i = 0; i < outCount; i++) {
+        outputs[i] = BR_TX_OUTPUT_NONE;
+        jstring jAddr = (jstring) (*env)->GetObjectArrayElement(env, jAddresses, i);
+        if (!jAddr) {
+            valid = 0;
+            break;
+        }
+        const char *addr = (*env)->GetStringUTFChars(env, jAddr, NULL);
+        uint64_t amt = (amounts[i] > 0) ? (uint64_t) amounts[i] : 0;
+        if (!addr || !BRAddressIsValid(addr) || amt < TX_MIN_OUTPUT_AMOUNT) {
+            valid = 0;
+        } else {
+            outputs[i].amount = amt;
+            BRTxOutputSetAddress(&outputs[i], addr);
+        }
+        if (addr) (*env)->ReleaseStringUTFChars(env, jAddr, addr);
+        (*env)->DeleteLocalRef(env, jAddr);
+        if (!valid) break;
+    }
+
+    (*env)->ReleaseLongArrayElements(env, jAmounts, amounts, JNI_ABORT);
+
+    BRTransaction *tx = valid ? BRWalletCreateTxForOutputs(_wallet, outputs, (size_t) outCount) : NULL;
+    for (jsize i = 0; i < outCount; i++) {
+        BRTxOutputSetScript(&outputs[i], NULL, 0);
+    }
+    free(outputs);
+
+    if (!tx) return NULL;
+
+    size_t len = BRTransactionSerialize(tx, NULL, 0);
+    uint8_t *buf = malloc(len);
+    jbyteArray result = NULL;
+    if (buf) {
+        len = BRTransactionSerialize(tx, buf, len);
+        result = (*env)->NewByteArray(env, (jsize) len);
+        if (result) {
+            (*env)->SetByteArrayRegion(env, result, 0, (jsize) len, (jbyte *) buf);
+        }
+        free(buf);
+    }
+    BRTransactionFree(tx);
+    return result;
 }
 

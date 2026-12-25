@@ -1,0 +1,10 @@
+{
+  "versionCode": 202506362,
+  "versionName": "v4.14.0-beta2",
+  "tag": "WW3-Wallet-beta2",
+  "apkUrl": "https://github.com/aetherischain/ww3-android-wallet/raw/main/releases/WW3-Wallet-beta2.apk",
+  "apkSizeBytes": 74960789,
+  "sha256": "a0cd2dfc8091035d5e9283ac702ff57320336252d5128377eac7212e1bceb909",
+  "releaseUrl": "https://github.com/aetherischain/ww3-android-wallet/releases/tag/WW3-Wallet-beta2",
+  "notes": "WW3 Wallet beta2 (v4.14.0-beta2): adds STAKE WW3 native SPV UTXO maturity tracking (1440 blocks / 72h), on-chain UTXO split/consolidation builder, optional wayawolfcoind RPC monitor, automatic GitHub Releases/version.json updater with SHA-256 verification, and official WW3 wolf emblem artwork."
+}
